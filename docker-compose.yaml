@@ -1,0 +1,11 @@
+services:
+  dind:
+    image: docker:dind
+    privileged: true
+    ports:
+      - 2376:2376
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    volumes:
+      - ./certs:/certs
+    # command: --tls=true --tlsverify=true --host=tcp://0.0.0.0:2376 --tlskey=/certs/key.pem --tlscacert=/certs/ca.pem --tlscert=/certs/cert.pem
